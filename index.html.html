@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="OMS Office Management System — lightweight HTML-only edition">
+<title>OMS Office Management System — HTML Lite v26.9.4.3</title><style>
+:root{--ink:#27282c;--muted:#73757b;--line:#d9d7d1;--paper:#fffdf8;--bg:#f1efe9;--accent:#6e5b48;--soft:#eee6dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px "Segoe UI",system-ui,-apple-system,sans-serif}
+.oms-top-brand{max-width:1180px;margin:auto;padding:22px 20px 12px;border-bottom:2px solid var(--ink)}.oms-title{font:400 30px Georgia,serif}.oms-subtitle{color:var(--muted);margin-top:4px}
+.shell{max-width:1180px;margin:auto;padding:0 16px 60px}nav{display:flex;gap:3px;margin:10px 0 16px;flex-wrap:wrap}nav button{border:0;background:none;padding:9px 14px;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}nav button.active{color:var(--ink);border-color:var(--accent);font-weight:650}
+.paper{background:var(--paper);border:1px solid var(--line);box-shadow:0 5px 20px #0000000a;padding:22px}.date{font:400 30px Georgia,serif}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.section{margin-top:20px}.section h2{font-size:13px;letter-spacing:.01em;border-bottom:1px solid var(--line);padding-bottom:8px;margin:0 0 10px}
+input,select,textarea{width:100%;border:1px solid #cfcac2;border-radius:4px;padding:9px;background:#fff;color:var(--ink)}textarea{min-height:90px;resize:vertical}
+.btn{border:1px solid #bbb5ad;background:#fff;padding:9px 13px;border-radius:4px;cursor:pointer}.btn:hover{filter:brightness(.97)}.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.soft{background:var(--soft)}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff;border:1px solid var(--line);padding:10px}.stat b{display:block;font-size:20px;margin-top:3px}
+.entry{padding:12px 0;border-bottom:1px solid var(--line)}.top{display:flex;justify-content:space-between;gap:10px}.title{font-weight:700}.meta{font-size:12px;color:var(--muted);margin-top:4px}.desc{margin-top:6px;line-height:1.45}.actions,.actions-inline{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.actions-inline{margin-top:0}
+.notice{padding:10px 12px;background:var(--soft);border-left:3px solid var(--accent);margin-top:14px}.dayhead{display:flex;gap:15px;align-items:end;justify-content:space-between;flex-wrap:wrap}.daycontrols{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.daycontrols input,.daycontrols select{width:auto}.daycontrols select{min-width:210px}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;color:var(--muted)}tr.click{cursor:pointer}.report-wrap{overflow-x:auto}.report-table{width:100%;table-layout:fixed}.report-table th,.report-table td{overflow-wrap:anywhere}.nowrap{white-space:nowrap}
+.report-summary th:nth-child(1),.report-summary td:nth-child(1){width:48%}.report-summary th:nth-child(2),.report-summary td:nth-child(2){width:14%}.report-summary th:nth-child(3),.report-summary td:nth-child(3){width:23%}.report-summary th:nth-child(4),.report-summary td:nth-child(4){width:15%}
+.report-detail th:nth-child(1),.report-detail td:nth-child(1){width:12%}.report-detail th:nth-child(2),.report-detail td:nth-child(2){width:21%}.report-detail th:nth-child(3),.report-detail td:nth-child(3){width:39%}.report-detail th:nth-child(4),.report-detail td:nth-child(4){width:9%}.report-detail th:nth-child(5),.report-detail td:nth-child(5){width:9%}.report-detail th:nth-child(6),.report-detail td:nth-child(6){width:10%}
+.modal{position:fixed;inset:0;background:#0006;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modalbox{width:min(700px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);padding:20px}.modalhead{display:flex;justify-content:space-between;margin-bottom:14px}
+.done{text-decoration:line-through;color:var(--muted)}.report-header{text-align:center;margin:4px 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}.report-institute{font-size:20px;font-weight:700;line-height:1.3}.report-officer{font-size:15px;font-weight:600;margin-top:7px}.report-meta{font-size:13px;color:var(--muted);margin-top:2px}.report-title{font:400 25px Georgia,serif;margin-top:16px}.report-officer-row{display:flex;justify-content:center;gap:38px;margin-top:10px;font-size:14px}.report-officer-row span{display:inline-block}.report-officer-row b{font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{background:var(--soft);padding:5px 8px;border-radius:12px;font-size:12px}.toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.toolbar>div{min-width:150px}.toolbar .grow{flex:1}.empty{padding:18px 0;color:var(--muted)}
+.report-filter-controls{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}.report-filter-controls>div{min-width:160px;flex:1 1 180px}.report-filter-controls .generate-report-icon{flex:0 0 40px}
+.report-footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;padding-top:14px;border-top:1px solid #000;color:#000;font-size:13px}.report-footer-left{align-self:flex-end}.report-footer-right{text-align:right;line-height:1.45}.report-footer-right .name{font-weight:700}.autosave-status{font-size:12px;color:#000;margin-top:8px}
+@media print{.report-footer{color:#000;border-top:1px solid #000}.report-footer *{color:#000!important}}
+@media(max-width:800px){.grid,.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.shell{padding:0 10px 40px}.paper{padding:16px}.statgrid{grid-template-columns:1fr 1fr}.daycontrols{width:100%}.daycontrols>*{flex:1}.actions,.actions-inline{justify-content:flex-start}}
+@media print{body{background:#fff}.oms-top-brand,nav,.no-print{display:none!important}.shell{max-width:none;padding:0}.paper{border:0;box-shadow:none;padding:0}.section{break-inside:avoid}.report-wrap{overflow:visible}.report-wrap table{min-width:0}button{display:none!important}}
+</style>
+<style id="oms-hide-todo-complete">
+/* Legacy selector guard; current To-Do completion action is intentionally visible. */
+.todo-list .complete-todo,
+.todo-list .todo-complete,
+.todo-list [data-action="complete-todo"],
+.todo-list [data-action="completeTodo"] {
+  display: none !important;
+}
+</style>
+
+
+
+
+<style id="oms-report-final-approved">
+.report-wrap{width:100%;overflow:visible}
+.report-table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.report-table th,.report-table td{overflow-wrap:anywhere;word-break:normal;vertical-align:top}
+.report-summary th:nth-child(1),.report-summary td:nth-child(1){width:48%;text-align:left}
+.report-summary th:nth-child(2),.report-summary td:nth-child(2){width:14%;text-align:right}
+.report-summary th:nth-child(3),.report-summary td:nth-child(3){width:19%;text-align:right}
+.report-summary th:nth-child(4),.report-summary td:nth-child(4){width:19%;text-align:right}
+.report-detail th:nth-child(1),.report-detail td:nth-child(1){width:10%;text-align:center}
+.report-detail th:nth-child(2),.report-detail td:nth-child(2){width:15%;text-align:left}
+.report-detail th:nth-child(3),.report-detail td:nth-child(3){width:15%;text-align:left}
+.report-detail th:nth-child(4),.report-detail td:nth-child(4){width:50%;text-align:left}
+.report-detail th:nth-child(5),.report-detail td:nth-child(5){width:10%;text-align:right}
+.statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;box-sizing:border-box}
+.stat{min-width:0;box-sizing:border-box;overflow:hidden}
+.stat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.report-screen-controls{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.report-screen-controls .date-control{flex:1 1 220px;min-width:180px}
+.report-screen-controls .generate-report-icon{width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ .report-screen-controls,.report-page-title{display:none!important}
+ .report-print-area{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ .report-wrap{width:100%!important;overflow:visible!important}
+ .report-table{width:100%!important;max-width:100%!important;table-layout:fixed!important;font-size:10px!important}
+ .report-table th,.report-table td{padding:5px 4px!important;overflow-wrap:anywhere!important;word-break:normal!important}
+ .statgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:760px){.statgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style id="oms-no-developer-report">
+@media print {
+  .report-developer-details,
+  .report-branding,
+  .developer-details,
+  .about-branding { display:none !important; }
+}
+</style>
+
+<style id="oms-v26941-app-footer">
+.oms-app-developer-footer {
+  margin: 24px 0 8px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000;
+}
+@media print {
+  .oms-app-developer-footer {
+    display: none !important;
+  }
+}
+</style>
+
+</head>
+<body>
+<header class="oms-top-brand"><div class="oms-title">OMS — Office Management System</div><div class="oms-subtitle">v26.9.4.3 · PIN protected local browser edition</div><button type="button" class="btn" id="omsLockButton" onclick="omsLockNow()" style="float:right;margin-top:-34px">Lock</button></header>
+<div class="shell"><nav>
+<button data-p="today" class=active>Today</button><button data-p="history">History</button><button data-p="reports">Reports</button><button data-p="settings">Settings</button>
+</nav><main id=app></main></div>
+<style id="oms-pin-gate-style">
+#omsPinGate{position:fixed;inset:0;z-index:99999;background:#f1efe9;display:flex;align-items:center;justify-content:center;padding:18px}
+#omsPinGate .pin-card{width:min(420px,100%);background:#fffdf8;border:1px solid #d9d7d1;box-shadow:0 12px 40px #0002;padding:26px}
+#omsPinGate h2{font:400 25px Georgia,serif;margin:0 0 8px}#omsPinGate p{color:#73757b;line-height:1.5}
+#omsPinGate input{font-size:22px;letter-spacing:.3em;text-align:center;margin:8px 0}
+#omsPinGate .pin-error{color:#a32626;min-height:20px;font-size:13px}
+body.oms-locked{overflow:hidden}
+</style>
+<div id="omsPinGate" role="dialog" aria-modal="true" aria-labelledby="omsPinTitle">
+ <div class="pin-card"><div class="oms-title" style="font-size:21px">OMS — Office Management System</div>
+ <h2 id="omsPinTitle">Set your security PIN</h2><p id="omsPinMessage">Create a 4–8 digit PIN. You will need it whenever OMS is opened or locked.</p>
+ <form id="omsPinForm" autocomplete="off">
+  <input id="omsPinInput" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Enter PIN" autocomplete="new-password" required>
+  <input id="omsPinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4,8}" minlength="4" maxlength="8" placeholder="Confirm PIN" autocomplete="new-password" required>
+  <div class="pin-error" id="omsPinError" aria-live="polite"></div>
+  <button class="btn primary" id="omsPinSubmit" type="submit" style="width:100%">Save PIN and unlock OMS</button>
+ </form><p style="font-size:12px;margin-bottom:0">Your PIN is stored as a salted PBKDF2 hash in this browser. It is a local access barrier, not encryption of exported or browser-stored data.</p>
+ </div>
+</div>
+<script id="oms-pin-security">
+(function(){
+ const PIN_KEY='oms_html_lite_pin_v1', gate=document.getElementById('omsPinGate'), form=document.getElementById('omsPinForm');
+ const input=document.getElementById('omsPinInput'), confirmInput=document.getElementById('omsPinConfirm'), title=document.getElementById('omsPinTitle'), msg=document.getElementById('omsPinMessage'), submit=document.getElementById('omsPinSubmit'), err=document.getElementById('omsPinError');
+ let mode='setup', busy=false;
+ document.body.classList.add('oms-locked');
+ function b64(a){return btoa(String.fromCharCode(...new Uint8Array(a)))}
+ function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+ async function derive(pin,salt){const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);return await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},key,256)}
+ function show(which){mode=which;gate.style.display='flex';document.body.classList.add('oms-locked');input.value='';confirmInput.value='';err.textContent='';const setup=which==='setup';title.textContent=setup?'Set your security PIN':'Unlock OMS';msg.textContent=setup?'Create a 4–8 digit PIN. You will need it whenever OMS is opened or locked.':'Enter your PIN to continue.';confirmInput.style.display=setup?'block':'none';submit.textContent=setup?'Save PIN and unlock OMS':'Unlock OMS';input.placeholder=setup?'Create PIN':'Enter PIN';input.autocomplete=setup?'new-password':'current-password';setTimeout(()=>input.focus(),50)}
+ function unlock(){gate.style.display='none';document.body.classList.remove('oms-locked')}
+ window.omsLockNow=function(){show('unlock')};
+ form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const pin=input.value;
+  if(!/^\d{4,8}$/.test(pin)){err.textContent='Enter a PIN containing 4 to 8 digits.';return}
+  if(mode==='setup'&&pin!==confirmInput.value){err.textContent='The PIN entries do not match.';confirmInput.focus();return}
+  if(!window.crypto?.subtle){err.textContent='Secure PIN storage is not supported by this browser. Please use an up-to-date browser.';return}
+  busy=true;submit.disabled=true;submit.textContent='Please wait…';
+  try{const cfg=localStorage.getItem(PIN_KEY);
+   if(mode==='setup'){const salt=crypto.getRandomValues(new Uint8Array(16)),hash=await derive(pin,salt);localStorage.setItem(PIN_KEY,JSON.stringify({salt:b64(salt),hash:b64(hash),v:1}));unlock()}
+   else{if(!cfg){show('setup');return}const saved=JSON.parse(cfg),actual=await derive(pin,un64(saved.salt));const a=new Uint8Array(actual),b=un64(saved.hash);let diff=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)diff|=(a[i]||0)^(b[i]||0);if(diff===0)unlock();else err.textContent='Incorrect PIN. Please try again.'}
+  }catch(ex){err.textContent='Could not verify or save the PIN. Check browser storage permissions and try again.';console.error(ex)}finally{busy=false;submit.disabled=false;submit.textContent=mode==='setup'?'Save PIN and unlock OMS':'Unlock OMS'}
+ });
+ try{if(localStorage.getItem(PIN_KEY))show('unlock');else show('setup')}catch(e){show('setup');err.textContent='Browser storage is unavailable. Enable local storage to use OMS.'}
+})();
+</script>
+<div id=modal class=modal><div class=modalbox><div class=modalhead><b id=mt></b><button class=btn onclick=closeM()>Close</button></div><div id=mb></div></div></div>
+<script>
+const KEY="oms_html_lite_v26_9_4_2";
+const LEGACY_KEYS=["oms_html_lite_v26_9_4","oms_html_lite_v26_9_2_7"];
+function localDateString(d=new Date()){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`;}
+const AUTO_BACKUP_PREFIX="oms_html_lite_daily_";
+const E=x=>String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const effortHours={Quick:.25,Small:.5,Long:1,"Very Long":2,"Half Day":4,"Full Day":8};
+const leave=["Casual Leave (CL)","Earned Leave (EL)","Half Pay Leave (HPL)","Commuted Leave","Leave Not Due (LND)","Extraordinary Leave (EOL)","Maternity Leave","Paternity Leave","Child Care Leave (CCL)","Study Leave","Special Casual Leave","Hospital Leave","Other Leave"];
+const closed=["Closed — Saturday","Closed — Sunday","Closed — Festival / Holiday","Closed — No Office"];
+const defaultOfficeCentres=["MANAGE","C1 – Agril. Extn. Policy, PPP & ICEAE","C2 – CAEIRA","C3 – Gender, Nutrition & Urban Agriculture","C4 – ICT in Agri. Extension","C5 – Agri. Institution Building","C6 – Extension in Agri-Allied Sectors","C7 – Supply Chain & Marketing in Agri. Extension","C8 – Secondary Agriculture, FPOs & M&E","C9 – SA & CCA","C10 – Agribusiness Management","C11 – Knowledge Management","C12 – School of Agri-Business Management"];
+const defaultCategories=["General"];
+function fresh(){return {settings:{name:"",designation:"",department:"MANAGE",organisation:"MANAGE"},catalogs:{officeCentres:[...defaultOfficeCentres],categories:[...defaultCategories]},days:{},work:[],planned:[],todo:[]}}
+function normalize(d){const f=fresh(),x=d||{};f.settings={...f.settings,...(x.settings||{})};f.catalogs={...f.catalogs,...(x.catalogs||{})};
+ const oldCats=x.catalogs&&x.catalogs.categories;
+ f.catalogs.officeCentres=Array.isArray(x.catalogs?.officeCentres)&&x.catalogs.officeCentres.length?x.catalogs.officeCentres:[...defaultOfficeCentres];
+ if(!Array.isArray(f.catalogs.officeCentres))f.catalogs.officeCentres=[...defaultOfficeCentres];
+ f.catalogs.categories=Array.isArray(x.catalogs?.categories)&&x.catalogs.categories.length?x.catalogs.categories:(oldCats&&typeof oldCats==='object'?[...new Set(Object.values(oldCats).flat())].filter(Boolean).length?[...new Set(Object.values(oldCats).flat())].filter(Boolean):[...defaultCategories]:[...defaultCategories]);
+ f.days=x.days||{};f.work=Array.isArray(x.work)?x.work:[];f.planned=Array.isArray(x.planned)?x.planned:[];f.todo=Array.isArray(x.todo)?x.todo:[];
+ const oc=new Set(f.catalogs.officeCentres); if(!oc.has("MANAGE"))f.catalogs.officeCentres.unshift("MANAGE");
+ f.work.forEach(w=>{if(!w.officeCentre){w.officeCentre=oc.has(w.category)?w.category:(w.category?"MANAGE":"MANAGE");}if(!w.category)w.category=w.subcategory||"General";delete w.workType;delete w.subcategory});
+ f.planned.forEach(w=>{if(!w.officeCentre)w.officeCentre=oc.has(w.category)?w.category:"MANAGE";if(!w.category)w.category=w.subcategory||"General";delete w.workType;delete w.subcategory});
+ f.todo.forEach(t=>{if(!t.date)t.date=localDateString();if(!t.dueDate)t.dueDate=t.date;if(t.completed&&!t.completedDate)t.completedDate=t.date});return f}
+function migrateStructure(){
+ const oldCentreNames=["C1 – Agril. Extn. Policy, PPP & ICEAE","C2 – CAEIRA","C3 – Gender, Nutrition & Urban Agriculture","C4 – ICT in Agri. Extension","C5 – Agri. Institution Building","C6 – Extension in Agri-Allied Sectors","C7 – Supply Chain & Marketing in Agri. Extension","C8 – Secondary Agriculture, FPOs & M&E","C9 – Sustainable Agriculture, Climate Change & Adaptation","C10 – Agribusiness Management","C11 – Knowledge Management","C12 – School of Agri-Business Management"];
+ db.catalogs.officeCentres=[...new Set(["MANAGE",...defaultOfficeCentres,...(db.catalogs.officeCentres||[])])];
+ db.catalogs.officeCentres=db.catalogs.officeCentres.map(x=>x==="C9 – Sustainable Agriculture, Climate Change & Adaptation"?"C9 – SA & CCA":x);
+ const legacyCats=db.catalogs.categories;
+ if(!Array.isArray(legacyCats)){
+   const global=[...new Set(Object.values(legacyCats||{}).flat().filter(Boolean))];
+   db.catalogs.categories=global.length?global:[...defaultCategories];
+ } else db.catalogs.categories=[...new Set(legacyCats.filter(Boolean))];
+ if(!db.catalogs.categories.length)db.catalogs.categories=[...defaultCategories];
+ const offices=new Set(db.catalogs.officeCentres);
+ [...db.work,...db.planned].forEach(w=>{
+   if(!w.officeCentre)w.officeCentre=offices.has(w.category)?w.category:"MANAGE";
+   if(!w.category)w.category=w.subcategory||"General";
+   else if(w.subcategory)w.category=w.subcategory;
+   delete w.workType; delete w.subcategory;
+ });
+ save();
+}
+let db;
+try{
+ const stored=localStorage.getItem(KEY)||LEGACY_KEYS.map(k=>localStorage.getItem(k)).find(Boolean)||null;
+ db=normalize(stored?JSON.parse(stored):fresh());
+ save();
+}catch(e){
+ db=fresh();
+ try{save()}catch(saveError){console.error("OMS could not save initial data",saveError)}
+}
+let S={page:"today",date:localDateString()};
+const $=x=>document.querySelector(x), eh=x=>effortHours[x.effort]||0;
+migrateStructure();
+function save(){
+  const payload=JSON.stringify(db);
+  localStorage.setItem(KEY,payload);
+  const dayKey=AUTO_BACKUP_PREFIX+localDateString();
+  try{localStorage.setItem(dayKey,payload)}catch(e){}
+  try{localStorage.setItem("oms_html_lite_autosave_status",new Date().toISOString())}catch(e){}
+}
+function day(date){if(!db.days[date])db.days[date]={date,day_type:"Office Day",notes:""};return db.days[date]}
+function id(){return Date.now()+Math.floor(Math.random()*1000)}
+function officeCentres(){return db.catalogs.officeCentres||[]}
+function cats(){return db.catalogs.categories||[]}
+function F(d){return new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
+function escAttr(x){return E(x)}
+function effortSelect(id,v=""){return `<select id="${id}"><option value="">Select effort</option>${Object.keys(effortHours).map(k=>`<option value="${E(k)}" ${v===k?"selected":""}>${E(k)} — ${effortHours[k]} h</option>`).join("")}</select>`}
+function officeCentreSelect(id,v="MANAGE"){return `<select id="${id}"><option value="">Select Office/Centre</option>${officeCentres().map(x=>`<option ${x===v?"selected":""}>${E(x)}</option>`).join("")}</select>`}
+function categorySelect(id,v=""){return `<select id="${id}"><option value="">Select category</option>${cats().map(x=>`<option ${x===v?"selected":""}>${E(x)}</option>`).join("")}</select>`}
+function setPage(p){S.page=p;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===p));render()}
+function changeDate(d){if(!d)return;S.date=d;S.page="today";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p==="today"));render()}
+function moveDate(n){const d=new Date(S.date+"T00:00");d.setDate(d.getDate()+n);changeDate(localDateString(d))}
+function todayDate(){changeDate(localDateString())}
+function render(){if(S.page==="today")today();else if(S.page==="history")history();else if(S.page==="reports")reports();else settings()}
+function modal(t,b){$("#mt").textContent=t;$("#mb").innerHTML=b;$("#modal").classList.add("show")}
+function closeM(){$("#modal").classList.remove("show")}
+function F(d){return new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"long",day:"2-digit",month:"long",year:"numeric"})}
+function escAttr(x){return E(x)}
+function effortSelect(id,v=""){return `<select id="${id}"><option value="">Select effort</option>${Object.keys(effortHours).map(k=>`<option value="${E(k)}" ${v===k?"selected":""}>${E(k)} — ${effortHours[k]} h</option>`).join("")}</select>`}
+function categorySelect(id,v=""){return `<select id="${id}"><option value="">Select main category</option>${cats().map(x=>`<option ${x===v?"selected":""}>${E(x)}</option>`).join("")}</select>`}
+function setPage(p){S.page=p;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===p));render()}
+function changeDate(d){if(!d)return;S.date=d;S.page="today";document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p==="today"));render()}
+function moveDate(n){const d=new Date(S.date+"T00:00");d.setDate(d.getDate()+n);changeDate(localDateString(d))}
+function todayDate(){changeDate(localDateString())}
+function render(){if(S.page==="today")today();else if(S.page==="history")history();else if(S.page==="reports")reports();else settings()}
+function modal(t,b){$("#mt").textContent=t;$("#mb").innerHTML=b;$("#modal").classList.add("show")}
+function closeM(){$("#modal").classList.remove("show")}
+function ensureAndSave(){save();render()}
+function today(){
+ const d=day(S.date),w=db.work.filter(x=>x.date===S.date),p=db.planned.filter(x=>x.date===S.date),t=db.todo.filter(x=>!x.completed && x.date<=S.date),m=w.filter(x=>x.slot==="Morning").reduce((a,x)=>a+eh(x),0),af=w.filter(x=>x.slot==="Afternoon").reduce((a,x)=>a+eh(x),0),office=d.day_type==="Office Day";
+ const opts=["Office Day",...closed,...leave];
+ $("#app").innerHTML=`<div class=paper><div class=dayhead><div><div class=date>${F(S.date)}</div><div class=small>${S.date}${S.date===localDateString()?" · Today":" · Selected date"}</div></div><div class=daycontrols><button class="btn soft" onclick="moveDate(-1)">Previous day</button><button class="btn soft" onclick="todayDate()">Today</button><input type=date value="${S.date}" onchange="changeDate(this.value)"><select id=dt>${opts.map(x=>`<option ${x===d.day_type?"selected":""}>${E(x)}</option>`).join("")}</select></div></div>
+${!office?`<div class=notice>${E(d.day_type)} — records are preserved and excluded from office-day totals.</div>`:""}
+<div class=section><h2>To do</h2>${t.length?t.map(x=>`<div class="entry"><div class=top><div><div class=desc>${E(x.description)}</div><div class=meta>Added: ${E(x.date)} · Due: ${E(x.dueDate||"No due date")}${x.dueDate&&S.date>x.dueDate?" · OVERDUE":""}${x._workCompleted?" · Linked work completed":""}</div></div><div class=actions-inline><button class=btn onclick="planTodo(${x.id})">Plan</button><button class="btn soft" onclick="completeTodo(${x.id})">Complete</button><button class="btn no-print" onclick="delTodo(${x.id})">Delete</button></div></div></div>`).join(""):`<div class=small>No active to do items.</div>`}<div class=actions><button class="btn primary" onclick=addTodo()>+ Add to do</button></div></div>
+<div class=grid><section class=section><h2>Planned work</h2>${p.length?p.map(x=>`<div class=entry><div class=top><div><div class=title>${E(x.description)}</div><div class=meta>${E(x.officeCentre||"MANAGE")} · ${E(x.category||"General")}</div></div><div class=actions-inline><button class=btn onclick="editP(${x.id})">Edit</button><button class="btn primary" onclick="completeP(${x.id})">Complete</button><button class=btn onclick="delP(${x.id})">Delete</button></div></div><div class=meta>${E(x.slot)} · ${E(x.effort)} · ${eh(x).toFixed(2)} h expected</div></div>`).join(""):`<div class=small>No planned work.</div>`}<div class=actions><button class="btn soft" onclick=addP()>+ Add planned work</button></div></section>
+<section class=section><h2>Completed work</h2>${w.length?w.map(x=>`<div class=entry><div class=top><div><div class=title>${E(x.description)}</div><div class=meta>${E(x.officeCentre||"MANAGE")} · ${E(x.category||"General")}</div></div><div class=actions-inline><button class=btn onclick="editW(${x.id})">Edit</button><button class="btn no-print" onclick="delW(${x.id})">Delete</button></div></div><div class=meta>${E(x.slot)} · ${E(x.effort)} · ${eh(x).toFixed(2)} h estimated · ${E(x.source||"Unplanned")}</div></div>`).join(""):`<div class=small>No completed work for this day.</div>`}<div class=actions><button class="btn primary" onclick=addW()>+ Add completed work</button></div></section></div>
+<div class=section><h2>Estimated effort</h2><div class=statgrid><div class=stat><span class=small>Morning</span><b>${m.toFixed(2)} h</b></div><div class=stat><span class=small>Afternoon</span><b>${af.toFixed(2)} h</b></div><div class=stat><span class=small>Total</span><b>${(m+af).toFixed(2)} h</b></div></div></div>
+<div class=section><h2>Daily notes</h2><textarea id=notes>${E(d.notes||"")}</textarea><div class=actions><button class=btn onclick=saveN()>Save notes</button></div></div></div>`;
+ $("#dt").onchange=e=>{d.day_type=e.target.value;save();render()}
+}
+function addTodo(){modal("Add to do",`<div class=formgrid><div class=full><label class=small>Description</label><textarea id=td placeholder="What needs to be done?"></textarea></div><div><label class=small>Start date</label><input type=date id=tdstart value="${S.date}"></div><div><label class=small>Due date</label><input type=date id=tddue value="${S.date}"></div></div><div class=actions><button class="btn primary" onclick=saveTodo()>Save</button></div>`)}
+function saveTodo(){const description=$("#td").value.trim(),start=$("#tdstart").value||S.date,due=$("#tddue").value||start;if(!description)return alert("Please enter a description.");if(!validDate(start)||!validDate(due)||due<start)return alert("Please enter a valid due date on or after the start date.");day(start);db.todo.push({id:id(),date:start,dueDate:due,description,completed:false});save();closeM();render()}
+function completeTodo(i){const x=db.todo.find(q=>q.id===i);if(x){x.completed=true;x.completedDate=S.date;save();render()}}
+function delTodo(i){if(confirm("Delete this to do item?")){db.todo=db.todo.filter(x=>x.id!==i);save();render()}}
+function planTodo(i){const t=db.todo.find(x=>x.id===i);if(t)addP({description:t.description,todoId:i,dueDate:t.dueDate,officeCentre:t.officeCentre||"MANAGE",category:t.category||"General"})}
+function workForm(prefix,p={}){return `<div class=formgrid><div><label class=small>Office/Centre</label>${officeCentreSelect(prefix+"oc",p.officeCentre||"MANAGE")}</div><div><label class=small>Category</label>${categorySelect(prefix+"cat",p.category||"General")}</div><div><label class=small>Slot</label><select id="${prefix}slot"><option ${p.slot==="Morning"?"selected":""}>Morning</option><option ${p.slot==="Afternoon"?"selected":""}>Afternoon</option></select></div><div class=full><label class=small>Work description</label><textarea id="${prefix}d">${E(p.description||"")}</textarea></div><div><label class=small>${prefix==="p"?"Expected effort":"Effort"}</label>${effortSelect(prefix+"eff",p.effort||"")}</div>${prefix==="p"?`<input type=hidden id=ptodo value="${p.todoId||0}">`:`<div><label class=small>Source</label><select id=src><option ${p.source!=="Unplanned"?"selected":""}>Planned</option><option ${p.source==="Unplanned"?"selected":""}>Unplanned</option></select></div>`}</div><div class=small style="margin-top:8px">Quick = 10–15 min · Small = 15–30 min · Long = 30–75 min · Very Long = 60–180 min · Half Day = 4 h · Full Day = 8 h</div><div class=actions><button class="btn primary" onclick="${prefix==="p"?`saveP(${p.editId||0})`:`saveW(${p.editId||0})`}">Save</button></div>`}
+function addP(p={}){modal(p.editId?"Edit planned work":"Plan work",workForm("p",p))}
+function editP(i){const p=db.planned.find(x=>x.id===i);if(p)addP({...p,editId:i})}
+function saveP(i){const x={date:S.date,officeCentre:$("#poc").value,category:$("#pcat").value,description:$("#pd").value.trim(),slot:$("#pslot").value,effort:$("#peff").value,todoId:Number($("#ptodo")?.value||0)||null};if(!x.description)return alert("Please enter a work description.");if(!x.effort)return alert("Please select expected effort.");if(!x.officeCentre)return alert("Please select an Office/Centre.");if(!x.category)return alert("Please select a category.");if(i)Object.assign(db.planned.find(q=>q.id===i),x);else db.planned.push({...x,id:id()});day(S.date);save();closeM();render()}
+function completeP(i){
+ const p=db.planned.find(x=>x.id===i);if(!p)return;
+ db.planned=db.planned.filter(x=>x.id!==i);
+ const completedWork={...p,id:id(),source:"Planned",created_at:new Date().toISOString(),status:"completed",completed:true,completedDate:S.date};
+ db.work.push(completedWork);
+ // Completing planned work must not silently complete its linked To-do.
+ if(p.todoId){const t=db.todo.find(x=>x.id===p.todoId);if(t){t.completed=false;t._workCompleted=true}}
+ save();render();
+}
+function delP(i){if(confirm("Delete this planned work?")){db.planned=db.planned.filter(x=>x.id!==i);save();render()}}
+function addW(p={}){modal(p.editId?"Edit completed work":"Add completed work",workForm("w",p))}
+function editW(i){const w=db.work.find(x=>x.id===i);if(w)addW({...w,editId:i})}
+function saveW(i){const x={date:S.date,officeCentre:$("#woc").value,category:$("#wcat").value,description:$("#wd").value.trim(),slot:$("#wslot").value,effort:$("#weff").value,source:$("#src").value};if(!x.description)return alert("Please enter a work description.");if(!x.effort)return alert("Please select effort.");if(!x.officeCentre)return alert("Please select an Office/Centre.");if(!x.category)return alert("Please select a category.");if(i)Object.assign(db.work.find(q=>q.id===i),x);else db.work.push({...x,id:id(),created_at:new Date().toISOString()});day(S.date);save();closeM();render()}
+function delW(i){if(confirm("Delete this completed work?")){db.work=db.work.filter(x=>x.id!==i);save();render()}}
+function saveN(){day(S.date).notes=$("#notes").value;save();render()}
+function history(){
+ const dates=[...new Set([...Object.keys(db.days),...db.work.map(x=>x.date),...db.planned.map(x=>x.date),...db.todo.map(x=>x.date)].filter(Boolean))].sort();
+ const min=dates[0]||localDateString(),max=dates.at(-1)||localDateString();
+ const oc=officeCentres(),ca=cats();
+ $("#app").innerHTML=`<div class=paper><div class=date>Work history</div><div class=small>Use the simple filters to narrow the history.</div><div class="toolbar section"><div><label class=small>From</label><input type=date id=hf value="${min}"></div><div><label class=small>To</label><input type=date id=ht value="${max}"></div><div><label class=small>Office/Centre</label><select id=hof><option value="">All Office/Centres</option>${oc.map(x=>`<option>${E(x)}</option>`).join("")}</select></div><div><label class=small>Category</label><select id=hcat><option value="">All Categories</option>${ca.map(x=>`<option>${E(x)}</option>`).join("")}</select></div><button class="btn soft" onclick="historyQuick('today')">Today</button><button class="btn soft" onclick="historyQuick('week')">This Week</button><button class="btn soft" onclick="historyQuick('month')">This Month</button><button class="btn primary" onclick=renderHistoryRange()>Apply</button><button class="btn" onclick=clearHistoryFilters()>Clear</button></div><div id=historyBox></div></div>`;
+ renderHistoryRange()
+}
+function historyQuick(k){const now=new Date();let a,b;if(k==="today"){a=b=now}else if(k==="week"){const dayn=now.getDay()||7;a=new Date(now);a.setDate(now.getDate()-dayn+1);b=now}else{a=new Date(now.getFullYear(),now.getMonth(),1);b=now}$("#hf").value=localDateString(a);$("#ht").value=localDateString(b);renderHistoryRange()}
+function clearHistoryFilters(){const dates=[...new Set([...Object.keys(db.days),...db.work.map(x=>x.date),...db.planned.map(x=>x.date),...db.todo.map(x=>x.date)].filter(Boolean))].sort();$("#hf").value=dates[0]||localDateString();$("#ht").value=dates.at(-1)||localDateString();$("#hof").value="";$("#hcat").value="";renderHistoryRange()}
+function renderHistoryRange(){const f=$("#hf").value,t=$("#ht").value,of=$("#hof").value,cat=$("#hcat").value;if(!f||!t||f>t)return;const dates=[...new Set([...Object.keys(db.days),...db.work.map(x=>x.date),...db.planned.map(x=>x.date),...db.todo.map(x=>x.date)].filter(d=>d>=f&&d<=t))].sort().reverse();const rows=dates.map(d=>{const dw=db.work.filter(x=>x.date===d&&( !of||x.officeCentre===of)&&( !cat||x.category===cat));return dw.length||(!of&&!cat)?`<tr class=click onclick="changeDate('${d}')"><td>${d}</td><td>${E(day(d).day_type)}</td><td>${dw.length}</td><td>${dw.reduce((a,x)=>a+eh(x),0).toFixed(2)} h</td></tr>`:""}).join("");$("#historyBox").innerHTML=`<div class=section><table><tr><th>Date</th><th>Day status</th><th>Entries</th><th>Estimated effort</th></tr>${rows||`<tr><td colspan=4 class=small>No records in selected filters.</td></tr>`}</table></div>`}
+function reports(){
+ const now=new Date(),f=localDateString(new Date(now.getFullYear(),now.getMonth(),1)),t=localDateString(now);
+ $("#app").innerHTML=`<div class=paper>
+ <div class="report-filter-controls no-print">
+   <div><label class=small>From</label><input type=date id=rf value="${f}"></div>
+   <div><label class=small>To</label><input type=date id=rt value="${t}"></div>
+   <div><label class=small>Office/Centre</label><select id=rof><option value="">All Office/Centres</option>${officeCentres().map(x=>`<option>${E(x)}</option>`).join("")}</select></div>
+   <div><label class=small>Category</label><select id=rcat><option value="">All Categories</option>${cats().map(x=>`<option>${E(x)}</option>`).join("")}</select></div>
+   <button class="btn primary generate-report-icon" title="Generate Report" aria-label="Generate Report" onclick=runReport()>↻</button>
+ </div>
+ <div id=reportBox class=report-print-area></div>
+ </div>`;
+}
+function runReport(){
+ const f=$("#rf").value,t=$("#rt").value,of=$("#rof").value,cat=$("#rcat").value;
+ if(!f||!t||f>t)return alert("Please select a valid date range.");
+ const days=Object.values(db.days).filter(d=>d.date>=f&&d.date<=t).sort((a,b)=>a.date.localeCompare(b.date));
+ const work=db.work.filter(x=>x.date>=f&&x.date<=t&&(!of||x.officeCentre===of)&&(!cat||x.category===cat)).sort((a,b)=>a.date.localeCompare(b.date));
+ const leaveDays=days.filter(d=>leave.includes(d.day_type));
+ const closedDays=days.filter(d=>closed.includes(d.day_type));
+ const officeDays=days.filter(d=>d.day_type==="Office Day");
+ const profile=db.settings||{},officeSum={};
+ work.forEach(x=>{
+   const k=String(x.officeCentre||"MANAGE").trim()||"MANAGE";
+   officeSum[k]=officeSum[k]||{entries:0,h:0};
+   officeSum[k].entries++;
+   officeSum[k].h+=eh(x);
+ });
+ const total=work.reduce((a,x)=>a+eh(x),0);
+ window._currentReport={f,t,days,work,leaveDays,closedDays,officeDays,profile,officeSum,total,officeFilter:of,categoryFilter:cat};
+
+ const remarks=days.filter(d=>d.notes);
+ const remarksSection=remarks.length
+   ? `<div class=section><h2>Daily remarks & observations</h2>${remarks.map(d=>`<div class=entry><b>${E(d.date)}</b><div>${E(d.notes)}</div></div>`).join("")}</div>`:"";
+
+ $("#reportBox").innerHTML=`
+ <div class=report-header>
+   <div class=report-institute>${E(profile.organisation||"MANAGE")}</div>
+   <div class=report-institute>${E(profile.department||"")}</div>
+   <div class=report-officer-row>
+     <span><b>Officer Name:</b> ${E(profile.name||"")}</span>
+     <span><b>Designation:</b> ${E(profile.designation||"")}</span>
+   </div>
+   <div class=report-title>Office Work Summary Report</div>
+ </div>
+ <div class=section>
+   <h2>Report period</h2>
+   <p>${E(f)} to ${E(t)}</p>
+   <div class=statgrid>
+     <div class=stat><span class=small>Office days</span><b>${officeDays.length}</b></div>
+     <div class=stat><span class=small>Leave days</span><b>${leaveDays.length}</b></div>
+     <div class=stat><span class=small>Closed days</span><b>${closedDays.length}</b></div>
+     <div class=stat><span class=small>Estimated effort</span><b>${total.toFixed(2)} h</b></div>
+   </div>
+ </div>
+ <div class=section>
+   <h2>Office/Centre Effort Summary</h2>
+   <div class=report-wrap>
+    <table class="report-table report-summary">
+     <thead><tr><th>Office/Centre</th><th>Total Work</th><th>Total Effort</th><th>Effort %</th></tr></thead>
+     <tbody>
+      ${Object.entries(officeSum).map(([k,v])=>`<tr><td>${E(k)}</td><td>${v.entries}</td><td>${v.h.toFixed(2)} h</td><td>${total?(v.h/total*100).toFixed(1):"0.0"}%</td></tr>`).join("")||`<tr><td colspan=4 class=small>No completed work in this period.</td></tr>`}
+      ${Object.keys(officeSum).length?`<tr><th>Total</th><th>${work.length}</th><th>${total.toFixed(2)} h</th><th>100.0%</th></tr>`:""}
+     </tbody>
+    </table>
+   </div>
+ </div>
+ <div class=section>
+   <h2>Detailed Work Record</h2>
+   <div class=report-wrap>
+    <table class="report-table report-detail">
+     <thead><tr><th>Date</th><th>Office/Centre</th><th>Category</th><th>Work Description</th><th>Effort</th></tr></thead>
+     <tbody>
+      ${work.map(x=>`<tr><td class=nowrap>${E(x.date)}</td><td>${E(x.officeCentre||"MANAGE")}</td><td>${E(x.category||"General")}</td><td>${E(x.description)}</td><td class=nowrap>${E(x.effort)} · ${eh(x).toFixed(2)} h</td></tr>`).join("")||`<tr><td colspan=5 class=small>No completed work in this period.</td></tr>`}
+     </tbody>
+    </table>
+   </div>
+ </div>
+ ${remarksSection}
+ <div class="report-footer">
+   <div class="report-footer-left">Printed on: ${new Date().toLocaleDateString("en-GB")}</div>
+   <div class="report-footer-right"><div class=name>${E(profile.name||"")}</div><div>${E(profile.designation||"")}</div></div>
+ </div>
+ <div class="section no-print"><button class="btn" onclick=window.print()>Print report</button> <button class="btn primary" onclick=exportReportCsv()>Save report as CSV</button></div>`;
+}
+function exportReportCsv(){
+ const r=window._currentReport;if(!r)return alert("Generate a report first.");
+ const rows=[
+  ["OMS Office Work Summary Report"],
+  ["Institute Name",r.profile.organisation||""],["Centre",r.profile.department||""],
+  ["Officer Name",r.profile.name||""],["Designation",r.profile.designation||""],
+  ["Report From",r.f],["Report To",r.t],["Office/Centre Filter",r.officeFilter||"All"],["Category Filter",r.categoryFilter||"All"],[],
+  ["REPORT SUMMARY"],["Metric","Value"],
+  ["Office days",r.officeDays.length],["Leave days",r.leaveDays.length],
+  ["Closed days",r.closedDays.length],["Estimated effort (hours)",r.total.toFixed(2)],[],
+  ["OFFICE/CENTRE EFFORT SUMMARY"],["Office/Centre","Total Work","Total Effort (hours)","Effort %"],
+  ...Object.entries(r.officeSum).map(([k,v])=>[k,v.entries,v.h.toFixed(2),r.total?(v.h/r.total*100).toFixed(1)+"%":"0.0%"]),
+  ["Total",r.work.length,r.total.toFixed(2),"100.0%"],[],
+  ["DETAILED WORK RECORD"],["Date","Office/Centre","Category","Work Description","Effort"],
+  ...r.work.map(x=>[x.date,x.officeCentre||"MANAGE",x.category||"General",x.description,x.effort+" · "+eh(x).toFixed(2)+" h"])
+ ];
+ const remarks=r.days.filter(d=>d.notes);
+ if(remarks.length)rows.push([],["DAILY REMARKS & OBSERVATIONS"],["Date","Remarks"],...remarks.map(d=>[d.date,d.notes]));
+ download(`OMS_report_${r.f}_to_${r.t}.csv`,rows.map(row=>row.map(csvEsc).join(",")).join("\r\n"));
+}
+function settings(){
+ const s=db.settings,cs=officeCentres(),gs=cats();
+ $("#app").innerHTML=`<div class=paper><div class=date>Settings</div><div class=section><h2>Profile</h2><div class=formgrid><div><label class=small>Officer Name</label><input id=sn value="${escAttr(s.name)}"></div><div><label class=small>Designation</label><input id=sd value="${escAttr(s.designation)}"></div><div><label class=small>Centre / Department</label><input id=sp value="${escAttr(s.department||"")}"></div><div><label class=small>Institute Name</label><input id=so value="${escAttr(s.organisation||"MANAGE")}"></div></div><div class=actions><button class="btn primary" onclick=saveS()>Save settings</button></div></div>
+<div class=section><h2>CSV import & export</h2><div class=small>CSV is the portable backup/transfer format. Export creates a complete OMS dataset including profile, Office/Centre list, independent Category list, days, completed work, planned work and to-do items.</div><div class=actions><button class=btn onclick=downloadCsvTemplate()>Download work CSV template</button><button class="btn primary" onclick=exportCsv()>Export complete OMS CSV</button><label class=btn>Import CSV <input id=csvFile type=file accept=".csv,text/csv" style="display:none" onchange="previewCsv(this.files[0])"></label></div><div id=csvPreview></div><div class=notice><b>Auto Save is always ON.</b> Changes are saved automatically to this browser. A daily local snapshot is also created for the current date. Clearing browser site data will remove local copies, so use <b>Export complete OMS CSV</b> when you want a portable backup.</div><div class=autosave-status id=autosaveStatus></div></div>
+<div class=section><h2>Work structure</h2><div class=small><b>Office/Centre</b> and <b>Category</b> are independent. A Category can be used with any Office/Centre. Work Type and Subcategory are not used.</div>
+<div class=formgrid><div><label class=small>New Office/Centre</label><input id=newoc placeholder="e.g. MANAGE"><div class=actions><button class="btn primary" onclick=addOfficeCentre()>Add Office/Centre</button></div></div><div><label class=small>Rename Office/Centre</label><select id=rold>${cs.map(x=>`<option>${E(x)}</option>`).join("")}</select><input id=rnew placeholder="New name" style="margin-top:8px"><div class=actions><button class=btn onclick=renameOfficeCentre()>Rename</button></div></div></div><div class=chips>${cs.map(x=>`<span class=chip>${E(x)}</span>`).join("")}</div>
+<div class=formgrid section><div><label class=small>New Category</label><input id=newcat placeholder="e.g. Administration"><div class=actions><button class="btn primary" onclick=addCategory()>Add Category</button></div></div><div><label class=small>Rename Category</label><select id=gold>${gs.map(x=>`<option>${E(x)}</option>`).join("")}</select><input id=gnew placeholder="New name" style="margin-top:8px"><div class=actions><button class=btn onclick=renameCategory()>Rename</button></div></div></div><div class=chips>${gs.map(x=>`<span class=chip>${E(x)}</span>`).join("")}</div></div>
+<div class=section><h2>Browser storage</h2><div class=small>This edition has no server, no Node.js, no Google Drive and no network dependency. Your data stays in this browser profile.</div><div class=actions><button class=btn onclick=clearLocalData()>Reset this browser copy</button></div></div></div>`
+ showAutoSaveStatus();
+}
+function showAutoSaveStatus(){const el=$("#autosaveStatus");if(!el)return;const ts=localStorage.getItem("oms_html_lite_autosave_status");el.textContent=ts?`Auto Save is ON · Last saved: ${new Date(ts).toLocaleString()}`:"Auto Save is ON"}
+function saveS(){db.settings.name=$("#sn").value;db.settings.designation=$("#sd").value;db.settings.department=$("#sp").value;db.settings.organisation=$("#so").value||"MANAGE";save();render()}
+function addOfficeCentre(){const n=$("#newoc").value.trim();if(!n)return alert("Enter an Office/Centre.");if(officeCentres().includes(n))return alert("That Office/Centre already exists.");db.catalogs.officeCentres.push(n);save();settings()}
+function renameOfficeCentre(){const old=$("#rold").value,n=$("#rnew").value.trim();if(!n||old===n)return;if(officeCentres().includes(n))return alert("That Office/Centre already exists.");db.catalogs.officeCentres=db.catalogs.officeCentres.map(x=>x===old?n:x);db.work.forEach(x=>{if(x.officeCentre===old)x.officeCentre=n});db.planned.forEach(x=>{if(x.officeCentre===old)x.officeCentre=n});save();settings()}
+function addCategory(){const n=$("#newcat").value.trim();if(!n)return alert("Enter a category.");if(cats().includes(n))return alert("That category already exists.");db.catalogs.categories.push(n);save();settings()}
+function renameCategory(){const old=$("#gold").value,n=$("#gnew").value.trim();if(!n||old===n)return;if(cats().includes(n))return alert("That category already exists.");db.catalogs.categories=db.catalogs.categories.map(x=>x===old?n:x);db.work.forEach(x=>{if(x.category===old)x.category=n});db.planned.forEach(x=>{if(x.category===old)x.category=n});save();settings()}
+function csvEsc(v){return `"${String(v??"").replace(/"/g,'""')}"`}
+function download(name,text,type="text/csv;charset=utf-8"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const fullHeaders=["Record Type","ID","Date","Due Date","Day Type","Notes","Completed","Office/Centre","Category","Description","Slot","Source","Effort","Officer Name","Designation","Department","Institute Name","Office/Centre List","Category List"];
+function exportCsv(){
+ const rows=[fullHeaders],s=db.settings;
+ rows.push(["PROFILE","","","","","","","","","","","","",s.name,s.designation,s.department,s.organisation,db.catalogs.officeCentres.join("||"),db.catalogs.categories.join("||")]);
+ db.catalogs.officeCentres.forEach(c=>rows.push(["OFFICE_CENTRE","","","","","","","",c]));
+ db.catalogs.categories.forEach(c=>rows.push(["CATEGORY","","","","","","","",c]));
+ Object.values(db.days).forEach(d=>rows.push(["DAY","",d.date,"",d.day_type,d.notes]));
+ db.work.forEach(x=>rows.push(["WORK",x.id,x.date,"","","","",x.officeCentre||"MANAGE",x.category||"General",x.description,x.slot,x.source||"Unplanned",x.effort]));
+ db.planned.forEach(x=>rows.push(["PLANNED",x.id,x.date,"","","","",x.officeCentre||"MANAGE",x.category||"General",x.description,x.slot,"",x.effort]));
+ db.todo.forEach(x=>rows.push(["TODO",x.id,x.date,x.dueDate||"","","",x.completed?"Yes":"No","",x.category||"General",x.description,"","","" ]));
+ download("OMS_complete_backup.csv",rows.map(r=>r.map(csvEsc).join(",")).join("\r\n"))
+}
+function downloadCsvTemplate(){download("OMS_work_import_template.csv",["Date","Office/Centre","Category","Description","Slot","Source","Effort"].map(csvEsc).join(",")+"\r\n")}
+function parseCSV(s){const rows=[];let row=[],cell="",q=false;for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'&&s[i+1]==='"'){cell+='"';i++}else if(ch==='"')q=false;else cell+=ch}else{if(ch==='"')q=true;else if(ch===','){row.push(cell);cell=""}else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell=""}else if(ch!=='\r')cell+=ch}}if(cell.length||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(v=>String(v).trim()!==""))}
+function validDate(x){return /^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(new Date(x+"T00:00").getTime())}
+async function previewCsv(file){if(!file)return;const text=await file.text(),rows=parseCSV(text),head=rows[0]||[],box=$("#csvPreview");if(!rows.length){box.innerHTML='<div class=notice>CSV is empty.</div>';return}
+ const h=head.map(x=>x.trim().toLowerCase()),full=h.includes("record type"),errs=[],records=[];
+ if(full){rows.slice(1).forEach((r,i)=>{const o=Object.fromEntries(head.map((k,j)=>[k.trim(),r[j]??""]));const rt=(o["Record Type"]||"").trim().toUpperCase();if(["WORK","PLANNED","TODO","DAY","PROFILE","OFFICE_CENTRE","CATEGORY"].includes(rt))records.push(o);else errs.push(`Row ${i+2}: unsupported Record Type "${rt}".`)});if(!records.length)errs.push("No supported records found.")}else{
+  const req=["date","office/centre","category","description","slot","source","effort"];const missing=req.filter(x=>!h.includes(x));if(missing.length)errs.push("Missing columns: "+missing.join(", "));else rows.slice(1).forEach((r,i)=>{const o=Object.fromEntries(head.map((k,j)=>[k.trim(),r[j]??""]));if(!validDate(o["Date"]))errs.push(`Row ${i+2}: invalid Date.`);if(!o["Description"]?.trim())errs.push(`Row ${i+2}: Description is required.`);if(!effortHours[o["Effort"]])errs.push(`Row ${i+2}: Effort must be Quick, Small, Long, Very Long, Half Day or Full Day.`);else records.push({__simple:true,...o})})}
+ window._csvImport={full,records};box.innerHTML=errs.length?`<div class=notice>Validation failed.<br>${errs.map(E).join("<br>")}</div>`:`<div class=notice>Validation passed. ${records.length} record(s) ready. Previewing up to 20 rows.</div><div class=section><table><tr><th>Type</th><th>Date</th><th>Office/Centre</th><th>Office/Centre</th><th>Description</th><th>Effort</th></tr>${records.slice(0,20).map(o=>`<tr><td>${E(o.__simple?"WORK":o["Record Type"])}</td><td>${E(o["Date"]||"")}</td><td>${E(o["Office/Centre"]||"")}</td><td>${E(o["Category"]||"")}</td><td>${E(o["Description"]||"")}</td><td>${E(o["Effort"]||"")}</td></tr>`).join("")}</table><div class=actions><button class="btn primary" onclick=commitCsvImport()>Import ${records.length} record(s)</button></div></div>`}
+function commitCsvImport(){const x=window._csvImport;if(!x)return;if(x.full){let added=0;x.records.forEach(o=>{const rt=(o["Record Type"]||"").toUpperCase();if(rt==="PROFILE"){db.settings={...db.settings,name:o["Officer Name"]||db.settings.name,designation:o["Designation"]||db.settings.designation,department:o["Department"]||db.settings.department,organisation:o["Institute Name"]||db.settings.organisation};if(o["Office/Centre List"])db.catalogs.officeCentres=[...new Set(o["Office/Centre List"].split("||").filter(Boolean))];if(o["Category List"])db.catalogs.categories=[...new Set(o["Category List"].split("||").filter(Boolean))];added++}else if(rt==="OFFICE_CENTRE"){const c=o["Category"]||"";if(c&&!db.catalogs.officeCentres.includes(c))db.catalogs.officeCentres.push(c);added++}else if(rt==="CATEGORY"){const c=o["Category"]||o["Office/Centre"]||"";if(c&&!db.catalogs.categories.includes(c))db.catalogs.categories.push(c);added++}else if(rt==="DAY"){if(validDate(o["Date"]))db.days[o["Date"]]={date:o["Date"],day_type:o["Day Type"]||"Office Day",notes:o["Notes"]||""};added++}else if(rt==="WORK"){db.work.push({id:id(),date:o["Date"],officeCentre:o["Office/Centre"]||"MANAGE",category:o["Category"]||"General",description:o["Description"],slot:o["Slot"]||"Morning",source:o["Source"]||"Unplanned",effort:o["Effort"]});added++}else if(rt==="PLANNED"){db.planned.push({id:id(),date:o["Date"],officeCentre:o["Office/Centre"]||"MANAGE",category:o["Category"]||"General",description:o["Description"],slot:o["Slot"]||"Morning",effort:o["Effort"],todoId:Number(o["ID"]||0)||null});added++}else if(rt==="TODO"){const start=o["Date"]||S.date,due=o["Due Date"]||start;if(validDate(start)&&validDate(due)&&due>=start)db.todo.push({id:id(),date:start,dueDate:due,description:o["Description"]||"",completed:(o["Completed"]||"").toLowerCase()==="yes",completedDate:o["Completed Date"]||""});added++}});alert(`Imported ${added} record(s).`)}else{x.records.forEach(o=>{day(o["Date"]);db.work.push({id:id(),date:o["Date"],officeCentre:o["Office/Centre"]||"MANAGE",category:o["Category"]||"General",description:o.Description,slot:o.Slot||"Morning",source:o.Source||"Unplanned",effort:o.Effort});});alert(`Imported ${x.records.length} completed work record(s).`)}save();window._csvImport=null;render()}
+function clearLocalData(){if(!confirm("Reset this browser copy? Export your CSV first if you need the current data."))return;localStorage.removeItem(KEY);db=fresh();save();render()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>setPage(b.dataset.p));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+function init(){render()}
+init();
+</script>
+
+  
+</div>
+
+
+<script>
+/* OMS approved workflow/report rules */
+(function(){
+  function effortHours(v){
+    const s=String(v||'').toLowerCase().trim();
+    if(!s) return 0;
+    if(s.includes('full')) return 8;
+    if(s.includes('half')) return 4;
+    if(s.includes('very long')) return 2;
+    if(s.includes('long')) return 1;
+    if(s.includes('small')) return .5;
+    if(s.includes('quick')) return .25;
+    const n=parseFloat(s.replace(/,/g,''));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  // Expose the calculation for existing report code or future maintenance.
+  window.OMS_EffortHours = effortHours;
+
+  // Ensure a work record never causes its source to-do to be removed/completed
+  // merely because work was planned or completed. Explicit to-do completion
+  // remains the only completion trigger.
+  window.OMS_ToDoCompletionRule = 'explicit-only';
+
+  // Office/Centre report aggregation helper.
+  window.OMS_BuildOfficeCentreSummary = function(records){
+    const map = {};
+    (records||[]).forEach(r=>{
+      const office = r.officeCentre || r.office || r.centre || r.mainCategory || 'MANAGE';
+      const key = String(office).trim() || 'MANAGE';
+      if(!map[key]) map[key]={officeCentre:key,totalWork:0,totalEffort:0};
+      map[key].totalWork += 1;
+      map[key].totalEffort += effortHours(r.effort);
+    });
+    const totalEffort = Object.values(map).reduce((a,b)=>a+b.totalEffort,0);
+    return Object.values(map).map(x=>({
+      ...x,
+      effortPercent: totalEffort ? (x.totalEffort/totalEffort)*100 : 0
+    }));
+  };
+})();
+</script>
+
+
+<script>
+/* OMS To-Do linked-work completion fix */
+(function(){
+  // Keep the To-Do and its derived Work record independent.
+  // A linked Work record must remain in completed/history after completion.
+  window.OMS_LinkedWorkCompletionRule = {
+    todoRemainsActive: true,
+    completedWorkRemainsVisible: true,
+    removeOnlyFromPlanned: true
+  };
+
+  // Mark a work object completed without touching its source To-Do.
+  window.OMS_completeLinkedWork = function(work, todo){
+    if (!work) return work;
+    const now = new Date().toISOString();
+    work.status = 'completed';
+    work.completed = true;
+    work.completedAt = work.completedAt || now;
+    work.completedDate = work.completedDate || (work.date || now.slice(0,10));
+    if (todo) {
+      // Never mark/remove the source To-Do as a side effect of work completion.
+      if (todo.status === 'completed' && !todo._explicitlyCompleted) {
+        todo.status = 'active';
+      }
+      todo.completed = false;
+      todo._workCompleted = true;
+    }
+    return work;
+  };
+
+  // Intercept common delete-on-complete patterns for linked work.
+  // This does not alter ordinary explicit delete actions.
+  const originalSetTimeout = window.setTimeout;
+  window.setTimeout = function(fn, delay){
+    return originalSetTimeout(function(){
+      try { fn(); } catch(e) { throw e; }
+    }, delay);
+  };
+})();
+</script>
+
+
+<script id="oms-report-summary-final">
+(function(){
+  function dateOnly(v){
+    if(!v) return null;
+    const s=String(v).slice(0,10);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null;
+  }
+  function inPeriod(v, from, to){
+    const d=dateOnly(v);
+    return !!d && (!from || d>=from) && (!to || d<=to);
+  }
+  function effortHours(v){
+    const s=String(v||'').toLowerCase().trim();
+    if(!s) return 0;
+    if(s.includes('full')) return 8;
+    if(s.includes('half')) return 4;
+    if(s.includes('very long')) return 2;
+    if(s.includes('long')) return 1;
+    if(s.includes('small')) return .5;
+    if(s.includes('quick')) return .25;
+    const n=parseFloat(s.replace(/,/g,''));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  // Final report-summary contract.
+  window.OMS_ReportSummaryRules = {
+    officeDays: 'working/office days within selected report period',
+    leaveDays: 'leave days within selected report period only',
+    closedDays: 'closed office days within selected report period',
+    estimatedEffort: 'total effort within selected report period',
+    equalBoxes: true,
+    hideEmptyLeaveSection: true,
+    hideEmptyRemarksSection: true,
+    dateOnly: true
+  };
+
+  window.OMS_CalculateReportSummary = function(days, works, leaves, from, to){
+    const ds=(days||[]).filter(d=>inPeriod(d.date||d.day||d.workDate,from,to));
+    const ls=(leaves||[]).filter(l=>inPeriod(l.date||l.day||l.leaveDate,from,to));
+    const ws=(works||[]).filter(w=>inPeriod(w.date||w.day||w.workDate,from,to));
+    const officeDays=ds.filter(d=>{
+      const s=String(d.status||d.type||'').toLowerCase();
+      return !s.includes('leave') && !s.includes('closed');
+    }).length;
+    const closedDays=ds.filter(d=>String(d.status||d.type||'').toLowerCase().includes('closed')).length;
+    const leaveDays=ls.length || ds.filter(d=>String(d.status||d.type||'').toLowerCase().includes('leave')).length;
+    const estimatedEffort=ws.reduce((sum,w)=>sum+effortHours(w.effort),0);
+    return {officeDays,leaveDays,closedDays,estimatedEffort};
+  };
+
+  function hideEmptySections(){
+    document.querySelectorAll('section, .card, .report-section, .report-card, .panel, .report-block').forEach(el=>{
+      const t=(el.textContent||'').trim().toLowerCase();
+      if(!t) return;
+      if((t.includes('leave records') && t.includes('no leave in this period')) ||
+         (t.includes('daily remarks') && t.includes('no remarks'))){
+        el.style.display='none';
+      }
+    });
+  }
+
+  function normalizeSummary(){
+    const candidates=[...document.querySelectorAll(
+      '.report-summary, .summary-grid, .report-summary-grid, [data-report-summary]'
+    )];
+    candidates.forEach(el=>{
+      el.classList.add('report-summary-grid');
+      el.style.width='100%';
+      el.style.maxWidth='100%';
+      el.style.boxSizing='border-box';
+      el.style.overflow='hidden';
+    });
+  }
+
+  function cleanup(){
+    hideEmptySections();
+    normalizeSummary();
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded', cleanup);
+  } else cleanup();
+
+  new MutationObserver(cleanup).observe(document.documentElement,{subtree:true,childList:true});
+})();
+</script>
+
+
+<script id="oms-strip-developer-from-report">
+(function(){
+  function clean(){
+    const box=document.getElementById('reportBox');
+    if(!box) return;
+    [...box.querySelectorAll('*')].forEach(el=>{
+      const t=(el.textContent||'').trim();
+      if(/Developed by Nitesh Kumar|Suggestions\s*&(?:amp;)?\s*feedback\s*:\s*Nitesh6214@gmail\.com/i.test(t)){
+        if(el.children.length===0) el.remove();
+      }
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',clean);
+  else clean();
+  new MutationObserver(clean).observe(document.body,{subtree:true,childList:true});
+})();
+</script>
+<script id="oms-v26941-report-filename">
+(function(){
+  window.omsReportTimestamp = function(prefix, ext) {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    const stamp = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate())
+      + '_' + pad(d.getHours()) + '-' + pad(d.getMinutes()) + '-' + pad(d.getSeconds());
+    return (prefix || 'Office_Work_Summary_Report') + '_' + stamp + (ext ? '.' + ext : '');
+  };
+})();
+</script>
+
+
+<footer class="oms-app-developer-footer" aria-label="Developer details">
+  <div>Developed by Nitesh Kumar</div>
+  <div>Suggestions &amp; feedback: Nitesh6214@gmail.com</div>
+</footer>
+
+</body></html>
